@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malnutrisi atau Gizi Kurang</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e8 0%, #ffebee 25%, #f3e5f5 50%, #e3f2fd 75%, #fff3e0 100%);
+            background-attachment: fixed;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(76, 175, 80, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(244, 67, 54, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(33, 150, 243, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        h1 {
+            color: #2e7d32;
+            animation: fadeIn 2s;
+            background: linear-gradient(to right, #4caf50, #81c784, #66bb6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .section {
+            margin: 20px auto;
+            max-width: 800px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #fffacd 50%, #e6f7ff 100%);
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+        .section:hover {
+            transform: scale(1.02);
+        }
+        button {
+            background: linear-gradient(to right, #4caf50, #66bb6a, #43a047);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin: 10px;
+            transition: background 0.3s, transform 0.2s;
+            font-weight: bold;
+        }
+        button:hover {
+            background: linear-gradient(to right, #388e3c, #43a047, #2e7d32);
+            transform: translateY(-2px);
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+            border: 2px solid #4caf50;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        #result {
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        .quiz, .calculator {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        .accordion {
+            background: linear-gradient(to right, #e3f2fd, #bbdefb, #90caf9);
+            cursor: pointer;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.4s;
+            color: #1976d2;
+            border-radius: 8px;
+        }
+        .accordion:hover {
+            background: linear-gradient(to right, #bbdefb, #90caf9, #64b5f6);
+        }
+        .panel {
+            padding: 0 18px;
+            background: linear-gradient(to bottom, #fffacd, #f0f8ff);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            border-radius: 8px;
+        }
+        .panel.show {
+            max-height: 500px;
+        }
+        .feedback {
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .correct {
+            color: #4caf50;
+        }
+        .incorrect {
+            color: #f44336;
+        }
+        img {
+            max-width: 150px;
+            height: auto;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        img:hover {
+            transform: scale(1.1);
+        }
+        .image-gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        #options {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Malnutrisi atau Gizi Kurang</h1>
+    <p>Aplikasi edukasi interaktif untuk belajar tentang malnutrisi. Klik tombol di bawah untuk mulai!</p>
+
+    <div class="section">
+        <h2>Apa itu Malnutrisi?</h2>
+        <p>Malnutrisi adalah kondisi kekurangan atau kelebihan nutrisi yang diperlukan tubuh, seperti protein, vitamin, mineral, atau energi. Ini bisa menyebabkan masalah kesehatan serius seperti kekurangan berat badan, stunting, atau obesitas. Penyebab umum: pola makan buruk, kemiskinan, penyakit, atau akses terbatas ke makanan bergizi. Gejala: lemah, mudah sakit, pertumbuhan terhambat, atau masalah kulit.</p>
+        
+        <div class="image-gallery">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=150&h=150&fit=crop" alt="Sayuran hijau">
+            <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?w=150&h=150&fit=crop" alt="Buah-buahan">
+            <img src="https://images.unsplash.com/photo-1551782450-17144efb5723?w=150&h=150&fit=crop" alt="Protein seperti telur" onerror="this.src='https://via.placeholder.com/150x150?text=Telur'">
+        </div>
+
+        <button class="accordion" onclick="togglePanel('pola')">Pola Makan Seimbang</button>
+        <div class="panel" id="pola">
+            <p>Pola makan seimbang melibatkan konsumsi berbagai jenis makanan dalam proporsi tepat. Gunakan piramida makanan sebagai panduan: dasar adalah karbohidrat (nasi, roti), diikuti sayur dan buah, protein (daging, telur, kacang), dan lemak sehat. Contoh menu harian: sarapan nasi dengan sayur dan telur, makan siang ikan dengan sayur hijau, makan malam buah dan yogurt. Ini membantu tubuh mendapatkan energi, membangun otot, dan mencegah penyakit.</p>
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&h=150&fit=crop" alt="Piramida makanan">
+        </div>
+
+        <button class="accordion" onclick="togglePanel('penting')">Pentingnya Makan Makanan Bergizi dan Higienis</button>
+        <div class="panel" id="penting">
+            <p>Makanan bergizi memberikan nutrisi esensial untuk kesehatan: vitamin untuk kekebalan, mineral untuk tulang, dan protein untuk pertumbuhan. Makanan higienis mencegah penyakit seperti diare atau keracunan. Tips: cuci tangan sebelum makan, masak makanan hingga matang, simpan di tempat bersih, dan hindari makanan basi. Manfaat: energi tinggi, sistem kekebalan kuat, dan risiko penyakit rendah.</p>
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200&h=150&fit=crop" alt="Makanan higienis">
+        </div>
+
+        <button class="accordion" onclick="togglePanel('pemantauan')">Pemantauan Pertumbuhan</button>
+        <div class="panel" id="pemantauan">
+            <p>Pemantauan pertumbuhan penting terutama untuk anak-anak menggunakan kurva pertumbuhan WHO (berat badan vs usia, tinggi vs usia). Lakukan rutin di posyandu atau dokter. Jika pertumbuhan melambat, bisa indikasi malnutrisi. Orang tua harus mencatat berat badan bulanan dan konsultasi jika ada penyimpangan. Ini membantu deteksi dini dan intervensi cepat.</p>
+            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=200&h=150&fit=crop" alt="Anak sehat">
+        </div>
+
+        <button class="accordion" onclick="togglePanel('penanganan')">Penanganan Faktor Risiko Malnutrisi</button>
+        <div class="panel" id="penanganan">
+            <p>Faktor risiko: kemiskinan, akses terbatas ke air bersih, penyakit kronis, atau bencana. Penanganan: edukasi keluarga tentang nutrisi, suplementasi vitamin (seperti vitamin A), program pemberian makanan tambahan, vaksinasi, dan akses kesehatan. Untuk risiko tinggi, konsultasikan dokter untuk rencana diet khusus atau dukungan medis. Pencegahan terbaik: pola hidup sehat dan pemantauan rutin.</p>
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&h=150&fit=crop" alt="Keluarga sehat">
+        </div>
+
+        <button onclick="showQuiz()">Mulai Kuis</button>
+        <button onclick="showCalculator()">Kalkulator Risiko</button>
+    </div>
+
+    <div class="section quiz" id="quiz">
+        <h2>Kuis Nutrisi</h2>
+        <p id="question">Pertanyaan 1: Apa yang dimaksud dengan gizi seimbang?</p>
+        <div id="options"></div>
+        <p id="feedback" class="feedback"></p>
+        <p id="score">Skor: 0/5</p>
+        <button onclick="resetQuiz()">Reset Kuis</button>
+    </div>
+
+    <div class="section calculator" id="calculator">
+        <h2>Kalkulator Risiko Malnutrisi</h2>
+        <p>Masukkan data Anda untuk hitung risiko berdasarkan BMI sederhana.</p>
+        <input type="number" id="age" placeholder="Usia (tahun)">
+        <input type="number" id="weight" placeholder="Berat (kg)">
+        <input type="number" id="height" placeholder="Tinggi (cm)">
+        <button onclick="calculateRisk()">Hitung Risiko</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        let quizScore = 0;
+        let questionIndex = 0;
+        const questions = [
+            { q: "Pertanyaan 1: Apa yang dimaksud dengan gizi seimbang?", options: ["1. Makan hanya sayur", "2. Makan berbagai jenis makanan", "3. Makan hanya daging"], a: "2", correct: "2. Makan berbagai jenis makanan" },
+            { q: "Pertanyaan 2: Gejala malnutrisi termasuk?", options: ["1. Lemah dan mudah sakit", "2. Selalu lapar", "3. Tidak pernah sakit"], a: "1", correct: "1. Lemah dan mudah sakit" },
+            { q: "Pertanyaan 3: Makanan kaya protein adalah?", options: ["1. Nasi dan roti", "2. Telur dan kacang", "3. Gula dan minyak"], a: "2", correct: "2. Telur dan kacang" },
+            { q: "Pertanyaan 4: Vitamin apa yang penting untuk tulang?", options: ["1. Vitamin A", "2. Vitamin C", "3. Vitamin D"], a: "3", correct: "3. Vitamin D" },
+            { q: "Pertanyaan 5: Bagaimana mencegah malnutrisi?", options: ["1. Makan teratur dan olahraga", "2. Minum obat saja", "3. Tidak makan sayur"], a: "1", correct: "1. Makan teratur dan olahraga" }
+        ];
+
+        function togglePanel(id) {
+            const panel = document.getElementById(id);
+            panel.classList.toggle('show');
+        }
+
+        function showQuiz() {
+            document.getElementById('quiz').classList.add('active');
+            document.getElementById('calculator').classList.remove('active');
+            renderQuestion();
+        }
+
+        function showCalculator() {
+            document.getElementById('calculator').classList.add('active');
+            document.getElementById('quiz').classList.remove('active');
+        }
+
+        function renderQuestion() {
+            document.getElementById('question').textContent = questions[questionIndex].q;
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            questions[questionIndex].options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.onclick = () => answer((index + 1).toString());
+                optionsDiv.appendChild(button);
+            });
+        }
+
+        function answer(choice) {
+            const feedback = document.getElementById('feedback');
+            if (choice === questions[questionIndex].a) {
+                feedback.textContent = "Benar! " + questions[questionIndex].correct;
+                feedback.className = "feedback correct";
+                quizScore++;
+            } else {
+                feedback.textContent = "Salah! Jawaban benar: " + questions[questionIndex].correct;
+                feedback.className = "feedback incorrect";
+            }
+            questionIndex++;
+            if (questionIndex < questions.length) {
+                setTimeout(() => {
+                    renderQuestion();
+                    feedback.textContent = "";
+                }, 2000); // Tunggu 2 detik sebelum lanjut
+            } else {
+                setTimeout(() => {
+                    document.getElementById('question').textContent = "Kuis selesai!";
+                    document.getElementById('options').innerHTML = '';
+                    feedback.textContent = "";
+                }, 2000);
+            }
+            document.getElementById('score').textContent = "Skor: " + quizScore + "/" + questions.length;
+        }
+
+        function resetQuiz() {
+            quizScore = 0;
+            questionIndex = 0;
+            document.getElementById('feedback').textContent = "";
+            document.getElementById('score').textContent = "Skor: 0/5";
+            renderQuestion();
+        }
+
+        function calculateRisk() {
+            const age = parseInt(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100; // cm to m
+            if (age && weight && height) {
+                const bmi = weight / (height * height);
+                let risk = "";
+                if (bmi < 18.5) risk = "Risiko tinggi malnutrisi (BMI rendah). Konsultasikan dokter!";
+                else if (bmi < 25) risk = "Risiko rendah. Tetap jaga pola makan!";
+                else risk = "Risiko obesitas, tapi fokus pada nutrisi seimbang.";
+                document.getElementById('result').textContent = "BMI Anda: " + bmi.toFixed(2) + ". " + risk;
+            } else {
+                document.getElementById('result').textContent = "Masukkan data lengkap!";
+            }
+        }
+    </script>
+</body>
+</html>
